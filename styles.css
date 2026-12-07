@@ -160,7 +160,7 @@ footer p{margin:0;font-size:.9rem}
 }
 
 /* ===== Aurora Glass layer ===== */
-:root{--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.13);--edge:rgba(255,255,255,.18);--aur1:#6d5dfc;--aur2:#22d3ee;--aur3:#ff5fa2;--aur4:#34d399;--blur:blur(24px) saturate(160%)}
+:root{--glass:rgba(255,255,255,.1);--glass2:rgba(255,255,255,.2);--edge:rgba(255,255,255,.18);--aur1:#6d5dfc;--aur2:#22d3ee;--aur3:#ff5fa2;--aur4:#34d399;--blur:blur(24px) saturate(160%)}
 body{background:radial-gradient(1200px 700px at 12% -10%,#2a1d6e 0,transparent 60%),radial-gradient(900px 600px at 95% 10%,#0b4a63 0,transparent 55%),radial-gradient(900px 700px at 50% 110%,#5a1650 0,transparent 60%),#070713;background-attachment:fixed}
 .orbs i{opacity:.5;mix-blend-mode:screen}
 .orbs i:nth-child(1){background:conic-gradient(from 90deg,var(--aur1),var(--aur2),var(--aur3),var(--aur1))}

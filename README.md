@@ -89,6 +89,7 @@ The chat calls `POST {apiBase}/chat` (default `/api/chat`). Keys exist only on t
 | `LLM_MODEL` | no | Default `gpt-4o-mini` |
 | `DEEPL_API_KEY` | no | `/translate` uses DeepL (free keys end in `:fx`) for the languages it supports; Hindi (unsupported by DeepL) and DeepL failures fall back to the LLM when `LLM_API_KEY` is set. Without any key, `/translate` returns 501 |
 | `TRUST_PROXY` | no | Node server only. Default: the socket address is the client IP. Set `cloudflare` to trust `CF-Connecting-IP`, or a number N (trusted proxy hops) to use the Nth-from-right `X-Forwarded-For` entry. Only set it if all traffic really comes through that proxy; otherwise headers can be spoofed. Cloudflare Pages Functions always use `CF-Connecting-IP` |
+| `PUBLIC_TRANSLATE` | no | Set to `mymemory` to let `/translate` use the free public MyMemory API when no DeepL/LLM key is set. Opt-in: the text (max 500 chars) is sent to a third party, so mention it in the privacy policy. Rate-limited per IP like all routes |
 | `ALLOWED_ORIGINS` | no | Comma-separated origins allowed to call the API (needed if the site and API are on different domains; also set `apiBase` in `config.js` to the full API URL) |
 
 ### Run with the API locally

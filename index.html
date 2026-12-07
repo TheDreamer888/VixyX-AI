@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VixyX AI — Cria mais, faz mais com IA</title>
-<meta name="description" content="VixyX AI: conversas inteligentes, automação e assistência de código numa plataforma segura e intuitiva. Experimenta a demo grátis.">
+<title data-i18n="t">VixyX AI — Cria mais, faz mais com IA</title>
+<meta name="description" content="VixyX AI: conversas inteligentes, automação e assistência de código numa plataforma segura e intuitiva. Experimenta a demo grátis." data-i18n-attr="content:d">
 <meta name="theme-color" content="#07070f">
 <link rel="canonical" href="https://vixyx.ai/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="VixyX AI — Cria mais, faz mais com IA">
-<meta property="og:description" content="Conversas inteligentes, automação e assistência de código numa plataforma segura.">
+<meta property="og:title" content="VixyX AI — Cria mais, faz mais com IA" data-i18n-attr="content:t">
+<meta property="og:description" content="Conversas inteligentes, automação e assistência de código numa plataforma segura." data-i18n-attr="content:d">
 <meta property="og:url" content="https://vixyx.ai/">
 <meta property="og:image" content="https://vixyx.ai/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://vixyx.ai/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cff'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EV%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">
+<script type="application/ld+json" id="ld">
 {"@context":"https://schema.org","@graph":[
 {"@type":"SoftwareApplication","name":"VixyX AI","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Plataforma de IA para conversas, automação e código.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},
 {"@type":"FAQPage","mainEntity":[
@@ -30,116 +30,121 @@
 </head>
 <body>
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
-<a class="skip" href="#main">Saltar para o conteúdo</a>
+<a class="skip" href="#main" data-i18n="skip">Saltar para o conteúdo</a>
 
 <header class="nav" id="nav">
   <a class="logo" href="#top" aria-label="VixyX AI"><span class="mark">V</span>VixyX AI</a>
-  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <div class="tools">
+    <select id="lang" class="lang" aria-label="Idioma" data-i18n-attr="aria-label:lang"></select>
+    <button class="burger" id="burger" aria-label="Abrir menu" data-i18n-attr="aria-label:menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
   <nav id="menu" aria-label="Principal">
-    <a href="#funcionalidades">Funcionalidades</a>
-    <a href="#como">Como funciona</a>
-    <a href="#demo">Demo</a>
-    <a href="#precos">Preços</a>
-    <a href="#faq">FAQ</a>
-    <a class="btn small" href="#contacto">Começar</a>
+    <a href="#funcionalidades" data-i18n="n1">Funcionalidades</a>
+    <a href="#como" data-i18n="n2">Como funciona</a>
+    <a href="#demo" data-i18n="n3">Demo</a>
+    <a href="#precos" data-i18n="n4">Preços</a>
+    <a href="#faq" data-i18n="n5">FAQ</a>
+    <a class="btn small" href="#contacto" data-i18n="start">Começar</a>
   </nav>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <p class="badge reveal"><span class="dot"></span> Nova geração de IA</p>
-  <h1 class="reveal">Pensa. Pergunta.<br><span class="grad">Cria com VixyX AI.</span></h1>
-  <p class="lead reveal">O assistente que conversa, automatiza e programa contigo — numa experiência rápida, segura e feita para ti.</p>
+  <p class="badge reveal"><span class="dot"></span> <span data-i18n="badge">Nova geração de IA</span></p>
+  <h1 class="reveal"><span data-i18n="h1a">Pensa. Pergunta.</span><br><span class="grad" data-i18n="h1b">Cria com VixyX AI.</span></h1>
+  <p class="lead reveal" data-i18n="lead">O assistente que conversa, automatiza e programa contigo — numa experiência rápida, segura e feita para ti.</p>
   <div class="cta reveal">
-    <a class="btn lg" href="#demo">Experimentar grátis</a>
-    <a class="btn ghost lg" href="#como">Ver como funciona</a>
+    <a class="btn lg" href="#demo" data-i18n="cta1">Experimentar grátis</a>
+    <a class="btn ghost lg" href="#como" data-i18n="cta2">Ver como funciona</a>
   </div>
-  <p class="note reveal">Sem cartão. Sem fidelização.</p>
-  <ul class="proof reveal" aria-label="Princípios">
-    <li><strong>Privacidade</strong><span>em primeiro lugar</span></li>
-    <li><strong>Multilíngue</strong><span>PT, EN e mais</span></li>
-    <li><strong>Rápido</strong><span>respostas em segundos</span></li>
-    <li><strong>Sem fricção</strong><span>começas em 1 minuto</span></li>
+  <p class="note reveal" data-i18n="note">Sem cartão. Sem fidelização.</p>
+  <ul class="proof reveal" aria-label="Princípios" data-i18n-attr="aria-label:pl">
+    <li><strong data-i18n="p1a">Privacidade</strong><span data-i18n="p1b">em primeiro lugar</span></li>
+    <li><strong data-i18n="p2a">Multilíngue</strong><span data-i18n="p2b">11 idiomas e qualquer língua no chat</span></li>
+    <li><strong data-i18n="p3a">Rápido</strong><span data-i18n="p3b">respostas em segundos</span></li>
+    <li><strong data-i18n="p4a">Sem fricção</strong><span data-i18n="p4b">começas em 1 minuto</span></li>
   </ul>
 </section>
 
 <section id="funcionalidades" class="section">
-  <p class="eyebrow">Funcionalidades</p>
-  <h2>Tudo o que precisas, num só lugar</h2>
+  <p class="eyebrow" data-i18n="fe">Funcionalidades</p>
+  <h2 data-i18n="fh">Tudo o que precisas, num só lugar</h2>
   <div class="bento">
-    <article class="card big reveal"><span class="ico">💬</span><h3>Conversas inteligentes</h3><p>Respostas claras e contextuais para qualquer tema — da escrita criativa à análise de documentos.</p><div class="mini"><span>Resumir</span><span>Traduzir</span><span>Escrever</span><span>Explicar</span></div></article>
-    <article class="card reveal"><span class="ico">⚙️</span><h3>Automação</h3><p>Liberta tempo e automatiza tarefas repetitivas.</p></article>
-    <article class="card reveal"><span class="ico">🔒</span><h3>Seguro por design</h3><p>Privacidade e proteção de dados desde o primeiro dia.</p></article>
-    <article class="card wide reveal"><span class="ico">💻</span><h3>Assistência de código</h3><p>Escreve, explica e depura código mais depressa.</p><pre><code><span class="k">const</span> soma = (a, b) =&gt; a + b;
+    <article class="card big reveal"><span class="ico">💬</span><h3 data-i18n="c1h">Conversas inteligentes</h3><p data-i18n="c1p">Respostas claras e contextuais para qualquer tema — da escrita criativa à análise de documentos.</p><div class="mini"><span data-i18n="tg1">Resumir</span><span data-i18n="tg2">Traduzir</span><span data-i18n="tg3">Escrever</span><span data-i18n="tg4">Explicar</span></div></article>
+    <article class="card reveal"><span class="ico">⚙️</span><h3 data-i18n="c2h">Automação</h3><p data-i18n="c2p">Liberta tempo e automatiza tarefas repetitivas.</p></article>
+    <article class="card reveal"><span class="ico">🔒</span><h3 data-i18n="c3h">Seguro por design</h3><p data-i18n="c3p">Privacidade e proteção de dados desde o primeiro dia.</p></article>
+    <article class="card wide reveal"><span class="ico">💻</span><h3 data-i18n="c4h">Assistência de código</h3><p data-i18n="c4p">Escreve, explica e depura código mais depressa.</p><pre dir="ltr"><code><span class="k">const</span> soma = (a, b) =&gt; a + b;
 <span class="c">// VixyX: "adiciona validação de tipos"</span></code></pre></article>
   </div>
 </section>
 
 <section id="como" class="section">
-  <p class="eyebrow">Como funciona</p>
-  <h2>Três passos. Zero complicação.</h2>
+  <p class="eyebrow" data-i18n="he">Como funciona</p>
+  <h2 data-i18n="hh">Três passos. Zero complicação.</h2>
   <ol class="steps">
-    <li class="reveal"><b>1</b><h3>Pergunta</h3><p>Escreve o que precisas, como falas.</p></li>
-    <li class="reveal"><b>2</b><h3>Refina</h3><p>Ajusta a resposta com mais contexto.</p></li>
-    <li class="reveal"><b>3</b><h3>Usa</h3><p>Copia, automatiza ou integra no teu fluxo.</p></li>
+    <li class="reveal"><b>1</b><h3 data-i18n="s1h">Pergunta</h3><p data-i18n="s1p">Escreve o que precisas, como falas.</p></li>
+    <li class="reveal"><b>2</b><h3 data-i18n="s2h">Refina</h3><p data-i18n="s2p">Ajusta a resposta com mais contexto.</p></li>
+    <li class="reveal"><b>3</b><h3 data-i18n="s3h">Usa</h3><p data-i18n="s3p">Copia, automatiza ou integra no teu fluxo.</p></li>
   </ol>
 </section>
 
 <section id="demo" class="section">
-  <p class="eyebrow">Demo</p>
-  <h2>Experimenta o chat</h2>
-  <p class="sub">Demonstração simulada, local — não envia dados para nenhum servidor.</p>
-  <div class="chat" role="region" aria-label="Demo de chat">
-    <div class="chat-head"><span class="mark sm">V</span><div><strong>VixyX AI</strong><small>Demo</small></div></div>
+  <p class="eyebrow" data-i18n="de">Demo</p>
+  <h2 data-i18n="dh">Experimenta o chat</h2>
+  <p class="sub" data-i18n="ds">Escreve em qualquer idioma — o assistente responde na tua língua.</p>
+  <div class="chat" role="region" aria-label="Demo de chat" data-i18n-attr="aria-label:chatlbl">
+    <div class="chat-head"><span class="mark sm">V</span><div><strong>VixyX AI</strong><small id="mode" data-i18n="demo">Demo</small></div></div>
     <div class="log" id="log" aria-live="polite">
-      <div class="msg bot">Olá! Sou o VixyX AI. Escolhe uma sugestão ou escreve a tua pergunta.</div>
+      <div class="msg bot" data-i18n="hello">Olá! Sou o VixyX AI. Escolhe uma sugestão ou escreve a tua pergunta em qualquer idioma.</div>
     </div>
+    <p class="chat-note" id="cnote" hidden></p>
     <div class="chips" id="chips">
-      <button type="button">O que consegues fazer?</button>
-      <button type="button">Quanto custa?</button>
-      <button type="button">Ajudas com código?</button>
-      <button type="button">Os meus dados estão seguros?</button>
+      <button type="button" data-i18n="q1">O que consegues fazer?</button>
+      <button type="button" data-i18n="q2">Quanto custa?</button>
+      <button type="button" data-i18n="q3">Ajudas com código?</button>
+      <button type="button" data-i18n="q4">Os meus dados estão seguros?</button>
     </div>
     <form id="form" autocomplete="off">
-      <label class="sr" for="q">Mensagem</label>
-      <input id="q" type="text" placeholder="Escreve uma mensagem…" maxlength="300" required>
-      <button class="btn" type="submit">Enviar</button>
+      <label class="sr" for="q" data-i18n="msg">Mensagem</label>
+      <input id="q" type="text" placeholder="Escreve uma mensagem…" data-i18n-attr="placeholder:ph" maxlength="500" required>
+      <button class="btn" type="submit" data-i18n="send">Enviar</button>
     </form>
   </div>
 </section>
 
 <section id="precos" class="section">
-  <p class="eyebrow">Preços</p>
-  <h2>Preços simples e transparentes</h2>
-  <div class="toggle" role="group" aria-label="Período de faturação">
-    <button type="button" class="on" data-p="m" aria-pressed="true">Mensal</button>
-    <button type="button" data-p="a" aria-pressed="false">Anual <em>−20%</em></button>
+  <p class="eyebrow" data-i18n="pe">Preços</p>
+  <h2 data-i18n="ph2">Preços simples e transparentes</h2>
+  <div class="toggle" role="group" aria-label="Período de faturação" data-i18n-attr="aria-label:bill">
+    <button type="button" class="on" data-p="m" aria-pressed="true" data-i18n="mo">Mensal</button>
+    <button type="button" data-p="a" aria-pressed="false"><span data-i18n="an">Anual</span> <em>−20%</em></button>
   </div>
   <div class="grid three">
-    <article class="card reveal"><h3>Free</h3><p class="price">0€<small>/mês</small></p><ul><li>Chat básico</li><li>50 mensagens/dia</li></ul><a class="btn ghost" href="#contacto">Começar</a></article>
-    <article class="card pop reveal"><span class="badge">Mais popular</span><h3>Pro</h3><p class="price"><span id="pro">19</span>€<small>/mês</small></p><ul><li>Mensagens ilimitadas</li><li>Assistência de código</li><li>Automações</li></ul><a class="btn" href="#contacto">Escolher Pro</a></article>
-    <article class="card reveal"><h3>Equipa</h3><p class="price">Sob consulta</p><ul><li>Tudo do Pro</li><li>SSO e controlo de acessos</li><li>Suporte prioritário</li></ul><a class="btn ghost" href="#contacto">Falar connosco</a></article>
+    <article class="card reveal"><h3 data-i18n="free">Free</h3><p class="price">0€<small data-i18n="permo">/mês</small></p><ul><li data-i18n="pf1">Chat básico</li><li data-i18n="pf2">50 mensagens/dia</li></ul><a class="btn ghost" href="#contacto" data-i18n="start">Começar</a></article>
+    <article class="card pop reveal"><span class="badge" data-i18n="pop">Mais popular</span><h3 data-i18n="pro">Pro</h3><p class="price"><span id="pro">19</span>€<small data-i18n="permo">/mês</small></p><ul><li data-i18n="pr1">Mensagens ilimitadas</li><li data-i18n="pr2">Assistência de código</li><li data-i18n="pr3">Automações</li></ul><a class="btn" href="#contacto" data-i18n="choosePro">Escolher Pro</a></article>
+    <article class="card reveal"><h3 data-i18n="team">Equipa</h3><p class="price" data-i18n="quote">Sob consulta</p><ul><li data-i18n="te1">Tudo do Pro</li><li data-i18n="te2">SSO e controlo de acessos</li><li data-i18n="te3">Suporte prioritário</li></ul><a class="btn ghost" href="#contacto" data-i18n="talk">Falar connosco</a></article>
   </div>
 </section>
 
 <section id="faq" class="section narrow">
-  <p class="eyebrow">FAQ</p>
-  <h2>Perguntas frequentes</h2>
-  <details class="reveal"><summary>Os meus dados estão seguros?</summary><p>Sim. A privacidade é um princípio de design: os teus dados são protegidos e não são vendidos.</p></details>
-  <details class="reveal"><summary>Posso cancelar quando quiser?</summary><p>Sim, sem fidelização. Cancelas a qualquer momento.</p></details>
-  <details class="reveal"><summary>Que linguagens de programação são suportadas?</summary><p>As mais comuns, como Python, JavaScript, TypeScript, C#, Java, Go e Rust.</p></details>
-  <details class="reveal"><summary>Preciso de cartão para experimentar?</summary><p>Não. O plano Free não exige cartão.</p></details>
+  <p class="eyebrow" data-i18n="fqe">FAQ</p>
+  <h2 data-i18n="fqh">Perguntas frequentes</h2>
+  <details class="reveal"><summary data-i18n="f1q">Os meus dados estão seguros?</summary><p data-i18n="f1a">Sim. A privacidade é um princípio de design: os teus dados são protegidos e não são vendidos.</p></details>
+  <details class="reveal"><summary data-i18n="f2q">Posso cancelar quando quiser?</summary><p data-i18n="f2a">Sim, sem fidelização. Cancelas a qualquer momento.</p></details>
+  <details class="reveal"><summary data-i18n="f3q">Que linguagens de programação são suportadas?</summary><p data-i18n="f3a">As mais comuns, como Python, JavaScript, TypeScript, C#, Java, Go e Rust.</p></details>
+  <details class="reveal"><summary data-i18n="f4q">Preciso de cartão para experimentar?</summary><p data-i18n="f4a">Não. O plano Free não exige cartão.</p></details>
+  <details class="reveal"><summary data-i18n="f5q">Que idiomas são suportados?</summary><p data-i18n="f5a">O site está em 11 idiomas e o assistente responde em qualquer língua que escrevas.</p></details>
 </section>
 
 <section id="contacto" class="section narrow">
   <div class="final">
-    <h2>Pronto para criar mais?</h2>
-    <p class="sub">Deixa o teu contacto e falamos em breve.</p>
+    <h2 data-i18n="ch">Pronto para criar mais?</h2>
+    <p class="sub" data-i18n="cs">Deixa o teu contacto e falamos em breve.</p>
     <form class="contact" id="contact" action="mailto:hello@vixyx.ai" method="post" enctype="text/plain">
-      <label for="n">Nome</label><input id="n" name="nome" autocomplete="name" required>
-      <label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required>
-      <label for="m">Mensagem</label><textarea id="m" name="mensagem" rows="4" required></textarea>
-      <button class="btn lg" type="submit">Enviar</button>
+      <label for="n" data-i18n="ln">Nome</label><input id="n" name="nome" autocomplete="name" required>
+      <label for="e" data-i18n="le">Email</label><input id="e" name="email" type="email" autocomplete="email" required>
+      <label for="m" data-i18n="lm">Mensagem</label><textarea id="m" name="mensagem" rows="4" required></textarea>
+      <button class="btn lg" type="submit" data-i18n="send">Enviar</button>
     </form>
   </div>
 </section>
@@ -147,8 +152,10 @@
 
 <footer>
   <a class="logo" href="#top"><span class="mark sm">V</span>VixyX AI</a>
-  <p>© <span id="y">2026</span> VixyX AI. Todos os direitos reservados.</p>
+  <p>© <span id="y">2026</span> VixyX AI. <span data-i18n="rights">Todos os direitos reservados.</span> · <a href="privacidade.html" data-i18n="priv">Privacidade</a></p>
 </footer>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

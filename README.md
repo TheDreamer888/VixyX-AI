@@ -87,7 +87,8 @@ The chat calls `POST {apiBase}/chat` (default `/api/chat`). Keys exist only on t
 | `LLM_API_KEY` | for `/chat` | Key for any OpenAI-compatible provider (OpenAI, Azure OpenAI, GitHub Models, Groq, OpenRouter, Ollama…) |
 | `LLM_BASE_URL` | no | Default `https://api.openai.com/v1` |
 | `LLM_MODEL` | no | Default `gpt-4o-mini` |
-| `DEEPL_API_KEY` | no | `/translate` uses DeepL (free keys end in `:fx`); without it, `/translate` uses the LLM |
+| `DEEPL_API_KEY` | no | `/translate` uses DeepL (free keys end in `:fx`) for the languages it supports; Hindi (unsupported by DeepL) and DeepL failures fall back to the LLM when `LLM_API_KEY` is set. Without any key, `/translate` returns 501 |
+| `TRUST_PROXY` | no | Node server only. Default: the socket address is the client IP. Set `cloudflare` to trust `CF-Connecting-IP`, or a number N (trusted proxy hops) to use the Nth-from-right `X-Forwarded-For` entry. Only set it if all traffic really comes through that proxy; otherwise headers can be spoofed. Cloudflare Pages Functions always use `CF-Connecting-IP` |
 | `ALLOWED_ORIGINS` | no | Comma-separated origins allowed to call the API (needed if the site and API are on different domains; also set `apiBase` in `config.js` to the full API URL) |
 
 ### Run with the API locally
@@ -104,7 +105,7 @@ Open http://localhost:8080 (Node 18+, no dependencies).
 - **Any Node host** (Azure App Service, Fly.io, Render…): `node server/server.js` with the variables set.
 - **GitHub Pages** is static only: host the API elsewhere, set `apiBase` in `config.js` to its URL and `ALLOWED_ORIGINS` to your site origin.
 
-The API validates input (roles, size, message count), has a best-effort rate limit per instance (add your platform's rate limiting/WAF for production) and returns generic errors only.
+The API validates input (roles, size, message count) and returns generic errors only. Requests without an identifiable client IP are rejected (400). The rate limit (20 requests/min per IP) is in-memory and per instance, so it is **best-effort** (it resets on restart and is not shared across instances): use your platform's WAF/rate limiting in production.
 
 ## Languages and i18n
 

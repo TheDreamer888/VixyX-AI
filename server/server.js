@@ -12,6 +12,20 @@ const PUBLIC = new Set(['index.html', '404.html', 'privacidade.html', 'styles.cs
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.txt': 'text/plain',
   '.xml': 'application/xml', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
+// Client IP for rate limiting. Forwarding headers are spoofable, so they are only used when
+// TRUST_PROXY says a proxy you control sets them: 'cloudflare' (CF-Connecting-IP) or a number N
+// of trusted proxy hops (the Nth entry from the right of X-Forwarded-For). Default: socket address.
+export function clientIp(req, env) {
+  const mode = String(env.TRUST_PROXY || '').trim().toLowerCase();
+  if (mode === 'cloudflare') return String(req.headers['cf-connecting-ip'] || '').trim();
+  const hops = Number(mode);
+  if (Number.isInteger(hops) && hops > 0) {
+    const parts = String(req.headers['x-forwarded-for'] || '').split(',').map((s) => s.trim()).filter(Boolean);
+    return parts[parts.length - hops] || '';
+  }
+  return req.socket.remoteAddress || '';
+}
+
 export function createServer(env = process.env) {
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
@@ -19,7 +33,7 @@ export function createServer(env = process.env) {
     if (m) {
       let body = '';
       for await (const chunk of req) { body += chunk; if (body.length > 25000) break; }
-      const out = await handleApi(m[1], { method: req.method, bodyText: body, origin: req.headers.origin || '', ip: req.socket.remoteAddress }, env);
+      const out = await handleApi(m[1], { method: req.method, bodyText: body, origin: req.headers.origin || '', ip: clientIp(req, env) }, env);
       res.writeHead(out.status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...out.headers });
       return res.end(out.json === null ? undefined : JSON.stringify(out.json));
     }

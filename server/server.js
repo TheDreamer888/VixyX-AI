@@ -27,12 +27,14 @@ export function clientIp(req, env) {
 }
 
 export function createServer(env = process.env) {
-  return http.createServer(async (req, res) => {
-    const url = new URL(req.url, 'http://localhost');
+  const handle = async (req, res) => {
+    let url;
+    try { url = new URL(req.url, 'http://localhost'); } catch { res.writeHead(400); return res.end(); }
     const m = url.pathname.match(/^\/api\/(chat|translate)$/);
     if (m) {
       let body = '';
-      for await (const chunk of req) { body += chunk; if (body.length > 25000) break; }
+      // Read to the end but keep at most 25k chars: leaving the loop early would destroy the socket.
+      for await (const chunk of req) { if (body.length <= 25000) body += chunk; }
       const out = await handleApi(m[1], { method: req.method, bodyText: body, origin: req.headers.origin || '', ip: clientIp(req, env) }, env);
       res.writeHead(out.status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...out.headers });
       return res.end(out.json === null ? undefined : JSON.stringify(out.json));
@@ -44,6 +46,13 @@ export function createServer(env = process.env) {
     }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(name)] || 'application/octet-stream' });
     res.end(fs.readFileSync(path.join(root, name)));
+  };
+  // One failing request (e.g. client disconnects) must never take the process down.
+  return http.createServer((req, res) => {
+    handle(req, res).catch(() => {
+      if (!res.headersSent && !res.destroyed) res.writeHead(500);
+      res.end();
+    });
   });
 }
 

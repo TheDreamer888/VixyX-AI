@@ -46,7 +46,8 @@ async function serve(req, res, env) {
   if (m) {
     const chunks = [];
     let size = 0;
-    for await (const chunk of req) { size += chunk.length; if (size > 25000) break; chunks.push(chunk); }
+    // Lê até ao fim sem guardar o excesso: sair do ciclo a meio cortava a ligação e o cliente nunca via o 413.
+    for await (const chunk of req) { size += chunk.length; if (size <= 25000) chunks.push(chunk); }
     const body = size > 25000 ? 'x'.repeat(25000) : Buffer.concat(chunks).toString('utf8');
     const out = await handleApi(m[1], { method: req.method, bodyText: body, origin: req.headers.origin || '', host: req.headers.host || '', type: req.headers['content-type'] || '', ip: clientIp(req, env) }, env);
     res.writeHead(out.status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...out.headers });

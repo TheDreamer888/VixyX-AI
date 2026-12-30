@@ -29,3 +29,11 @@ test('only the site itself and listed origins can use the API', async () => {
   assert.match(await post(port, { Origin: own, 'Content-Type': 'text/plain' }), / 415 /);
   s.close();
 });
+
+test('an oversized request gets a 413 instead of a dropped connection', async () => {
+  const { s, port } = await start();
+  const own = 'http://127.0.0.1:' + port;
+  const r = await fetch(own + '/api/chat', { method: 'POST', headers: { Origin: own, 'Content-Type': 'application/json' }, body: 'x'.repeat(3e6) });
+  assert.equal(r.status, 413);
+  s.closeAllConnections(); s.close();
+});

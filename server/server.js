@@ -26,25 +26,40 @@ export function clientIp(req, env) {
   return req.socket.remoteAddress || '';
 }
 
+const HEADERS = { 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
+
 export function createServer(env = process.env) {
-  return http.createServer(async (req, res) => {
-    const url = new URL(req.url, 'http://localhost');
-    const m = url.pathname.match(/^\/api\/(chat|translate)$/);
-    if (m) {
-      let body = '';
-      for await (const chunk of req) { body += chunk; if (body.length > 25000) break; }
-      const out = await handleApi(m[1], { method: req.method, bodyText: body, origin: req.headers.origin || '', ip: clientIp(req, env) }, env);
-      res.writeHead(out.status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...out.headers });
-      return res.end(out.json === null ? undefined : JSON.stringify(out.json));
-    }
-    const name = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
-    if (!PUBLIC.has(name)) {
-      res.writeHead(404, { 'Content-Type': TYPES['.html'] });
-      return res.end(fs.readFileSync(path.join(root, '404.html')));
-    }
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(name)] || 'application/octet-stream' });
-    res.end(fs.readFileSync(path.join(root, name)));
+  // Um pedido mal formado ou cortado a meio nunca pode deitar o servidor abaixo.
+  return http.createServer((req, res) => {
+    for (const [k, v] of Object.entries(HEADERS)) res.setHeader(k, v);
+    serve(req, res, env).catch(() => {
+      if (res.headersSent) return res.destroy();
+      res.writeHead(400, { 'Content-Type': 'application/json', Connection: 'close' });
+      res.end('{"error":"bad_request"}');
+    });
   });
+}
+
+async function serve(req, res, env) {
+  const url = new URL(req.url, 'http://localhost');
+  const m = url.pathname.match(/^\/api\/(chat|translate)$/);
+  if (m) {
+    const chunks = [];
+    let size = 0;
+    // Lê até ao fim sem guardar o excesso: sair do ciclo a meio cortava a ligação e o cliente nunca via o 413.
+    for await (const chunk of req) { size += chunk.length; if (size <= 25000) chunks.push(chunk); }
+    const body = size > 25000 ? 'x'.repeat(25000) : Buffer.concat(chunks).toString('utf8');
+    const out = await handleApi(m[1], { method: req.method, bodyText: body, origin: req.headers.origin || '', host: req.headers.host || '', type: req.headers['content-type'] || '', ip: clientIp(req, env) }, env);
+    res.writeHead(out.status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...out.headers });
+    return res.end(out.json === null ? undefined : JSON.stringify(out.json));
+  }
+  const name = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+  if (!PUBLIC.has(name)) {
+    res.writeHead(404, { 'Content-Type': TYPES['.html'] });
+    return res.end(fs.readFileSync(path.join(root, '404.html')));
+  }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(name)] || 'application/octet-stream' });
+  res.end(fs.readFileSync(path.join(root, name)));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
